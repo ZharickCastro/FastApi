@@ -1,0 +1,23 @@
+# --- Python y Entornos Virtuales ---
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# --- Configuración y Secretos (¡SÚPER IMPORTANTE!) ---
+.env
+.env.local
+.env.*.local
+
+# --- Bases de Datos Locales ---
+*.db
+*.sqlite3
+
+# --- Carpetas de editores (VS Code) ---
+.vscode/
+.idea/
+.DS_Store
