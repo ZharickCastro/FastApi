@@ -4,7 +4,7 @@ from sqlalchemy.orm import Session
 from models.user_model import User                              
 from repositories.user_repository import UserRepository          
 from schemas.user_schema import UserCreate, LoginRequest, Token
-from utils.security import (hash_password,verify_password,create_access_token)
+from utils.segurity import (hash_password,verify_password,create_access_token)
 
 
 class AuthService:

@@ -1,5 +1,4 @@
 from sqlalchemy.orm import Session
-
 from models.task_model import Task
 
 
@@ -28,8 +27,13 @@ class TaskRepository:
             .first()
         )
 
-    def update(self):
+    def get_all_tasks(self):
+        return self.db.query(Task).all()
+
+    def update(self, task: Task):
         self.db.commit()
+        self.db.refresh(task)
+        return task
 
     def delete(self, task: Task):
         self.db.delete(task)

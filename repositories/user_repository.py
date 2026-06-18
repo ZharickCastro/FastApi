@@ -1,17 +1,30 @@
-from sqlalchemy.orm import Session                               # Línea 1
+from sqlalchemy.orm import Session
+from models.user_model import User
 
-from models.user_model import User                               # Línea 3
+class UserRepository:        
+    def __init__(self, db: Session):                             
+        self.db = db                                             
 
+    def get_by_email(self, email: str) -> User | None:           
+        return self.db.query(User).filter(User.email == email).first()  
 
-class UserRepository:                                            # Línea 6
-    def __init__(self, db: Session):                             # Línea 7
-        self.db = db                                             # Línea 8
+    def create(self, user: User) -> User:                        
+        self.db.add(user)                                        
+        self.db.commit()                                         
+        self.db.refresh(user)                                    
+        return user                                              
 
-    def get_by_email(self, email: str) -> User | None:           # Línea 10
-        return self.db.query(User).filter(User.email == email).first()  # Línea 11
+    # ─── NUEVOS MÉTODOS PARA EL PERFIL Y ADMIN ───
 
-    def create(self, user: User) -> User:                        # Línea 13
-        self.db.add(user)                                        # Línea 14
-        self.db.commit()                                         # Línea 15
-        self.db.refresh(user)                                    # Línea 16
-        return user                                              # Línea 17
+    def get_by_id(self, user_id: int) -> User | None:
+        """Busca un usuario por su ID único."""
+        return self.db.query(User).filter(User.id == user_id).first()
+
+    def get_all(self) -> list[User]:
+        """Retorna la lista de todos los usuarios (RF-07)."""
+        return self.db.query(User).all()
+
+    def update(self, user: User) -> User:
+        self.db.commit()
+        self.db.refresh(user)
+        return user
