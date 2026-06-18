@@ -23,10 +23,8 @@ def register_user(user_data: UserCreate, db: Session = Depends(get_db)):
             detail="El correo electrónico ya está registrado"
         )
     
-    # Encriptar la contraseña antes de guardar
     hashed_pwd = hash_password(user_data.password)
     
-    # Se utiliza 'hashed_password' de acuerdo a tu modelo de base de datos
     new_user = User(
         email=user_data.email,
         full_name=user_data.full_name,

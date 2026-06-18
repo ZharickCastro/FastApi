@@ -25,8 +25,7 @@ app = FastAPI(
 
 app.include_router(auth_router)
 app.include_router(task_router)
-app.include_router(user_router)  # 2. Lo incluimos en la aplicación
-
+app.include_router(user_router)  
 
 @app.get("/")
 async def bienvenida():
