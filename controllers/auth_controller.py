@@ -45,8 +45,6 @@ def login_user(
     form_data: OAuth2PasswordRequestForm = Depends(), 
     db: Session = Depends(get_db)
 ):
-    """RF-02 / RF-03: Autentica al usuario y devuelve el token de acceso JWT."""
-    # Buscar al usuario por correo usando el username del formulario
     user = db.query(User).filter(User.email == form_data.username).first()
     
     if not user or not verify_password(form_data.password, user.hashed_password):
@@ -56,8 +54,7 @@ def login_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
     
-    # CORREGIDO: Llamamos a la función enviando solo el diccionario 'data'
-    # para evitar el conflicto con el parámetro 'expires_delta'
+
     access_token = create_access_token(
         data={"sub": str(user.id)}
     )
